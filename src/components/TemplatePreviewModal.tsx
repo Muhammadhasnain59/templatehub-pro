@@ -33,7 +33,7 @@ const TemplatePreviewModal = ({ template, onClose }: Props) => {
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-      html = html.replaceAll(`{{${field.id}}}`, escaped);
+      html = html.split(`{{${field.id}}}`).join(escaped);
     });
     return html;
   }, [template, fields]);
