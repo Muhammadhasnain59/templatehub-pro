@@ -58,7 +58,7 @@ const TemplateFormModal = ({ template, onClose }: Props) => {
         premium,
         color,
         content,
-        fields: fields as unknown as Record<string, unknown>[],
+        fields: JSON.parse(JSON.stringify(fields)),
       };
 
       if (isEdit) {
